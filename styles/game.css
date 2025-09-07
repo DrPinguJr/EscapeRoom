@@ -1,0 +1,68 @@
+.hotspot { position: absolute; cursor: pointer; }
+.hotspot--hint { outline: 2px solid rgba(255,200,0,.9); border-radius: 6px; }
+
+/* make the game screen a positioning context */
+#screen-game { position: relative; }
+
+/* full-screen overlay above layers */
+#screen-game .overlay{
+  position: absolute;
+  inset: 0;
+  z-index: 1000;            /* higher than your layer z-index (0/1/2) */
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(2px);
+  background: rgba(0,0,0,0.35);
+}
+
+/* toggled by JS */
+.hidden { display: none; }
+
+/* make "hidden" beat the overlay rule */
+#screen-game .overlay.hidden { 
+  display: none !important;
+}
+
+.hotspot { position: absolute; cursor: pointer; }
+.hotspot--hint { outline: 2px solid rgba(255,200,0,.9); border-radius: 6px; }
+
+.room-btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #3a3a46;
+  background: #6cf;
+  color: #041016;
+  font-weight: 700;
+  cursor: pointer;
+}
+.room-btn:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+/* DEV: visualize hotspots */
+.hotspot {
+  position: absolute;
+  cursor: pointer;
+  background: rgba(255, 255, 0, 0.18);
+  outline: 1px dashed #ffec6a;
+}
+.hotspot--hint { outline: 2px solid rgba(255,200,0,.9); border-radius: 6px; }
+
+/* Room button */
+.room-btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #3a3a46;
+  background: #6cf;
+  color: #041016;
+  font-weight: 700;
+  cursor: pointer;
+}
+.room-btn:disabled { opacity: .6; cursor: default; }
+
+/* top effects/UI layer should not block clicks by default */
+#layer-int-2 { pointer-events: none; }
+
+/* allow specific elements on that layer to receive clicks */
+.room-btn, .hotspot--hint { pointer-events: auto; }

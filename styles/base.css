@@ -1,0 +1,93 @@
+:root{
+  --tile: 32px;            /* base tile size */
+  --scale: 2;              /* scale factor for crisp upscaling */
+  --tileS: calc(var(--tile) * var(--scale));
+  --bg: #0f0f13;
+  --fg: #e7e7ec;
+  --accent: #6cf;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+  display:grid; place-items:center;
+}
+
+#app{ width:100%; height:100%; display:grid; place-items:center; }
+
+.screen{ display:none; width:100%; height:100%; align-items:center; justify-content:center; }
+.screen.active{ display:flex; }
+
+.panel{
+  background:#15151b; border:1px solid #2a2a33; border-radius:16px;
+  padding:24px 28px; min-width: min(92vw, 520px); text-align:center;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+}
+
+h1{ margin:0 0 16px; letter-spacing:1px; }
+h2{ margin:0 0 12px; }
+
+.btn{
+  display:inline-block; margin:8px 6px; padding:12px 18px; border-radius:12px;
+  background:var(--accent); color:#041016; border:none; font-weight:700; cursor:pointer;
+  transition: transform .06s ease;
+}
+.btn:hover{ transform: translateY(-1px); }
+.btn:active{ transform: translateY(0); }
+
+.btn.ghost{
+  background:transparent; color:var(--fg); border:1px solid #3a3a46;
+}
+.btn.sm{ padding:8px 12px; font-size:14px; }
+
+.credits{ text-align:left; line-height:1.6; }
+
+#screen-game{
+  flex-direction:column; gap:14px;
+}
+
+/* HUD */
+#hud{
+  width: min(95vw, calc(var(--tileS) * 20));
+  display:flex; align-items:center; justify-content:space-between;
+}
+
+/* Room grid */
+#room{
+  position:relative;
+  width: min(95vw, calc(var(--tileS) * 20));
+  height: calc(var(--tileS) * 12);   /* 20x12 visible grid by default */
+  background:#0b0b10; 
+  border:1px solid #2a2a33; border-radius:12px; overflow:hidden;
+}
+
+/* Each tile cell */
+.tile{
+  position:absolute;
+  width: var(--tileS);
+  height: var(--tileS);
+  image-rendering: pixelated;
+  background-repeat:no-repeat;
+  background-size: auto; /* we'll set size to sheet’s natural px; scaling via container */
+  transform-origin: top left;
+}
+
+/* Props layer above tiles */
+.prop{
+  position:absolute; 
+  image-rendering: pixelated;
+  background-repeat:no-repeat;
+}
+
+/* Overlay */
+.overlay{
+  position:absolute; inset:0; backdrop-filter: blur(2px);
+  display:grid; place-items:center; background: rgba(0,0,0,0.35);
+}
+.hidden{ display:none; }
+
+/* Pixel crispness for imgs if you add any <img> later */
+img{ image-rendering: pixelated; }
+

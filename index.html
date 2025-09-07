@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Escape Room | Lance</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- keep this if you want the tilesheet preloaded -->
+  <!-- remove for now
+<link rel="preload" as="image" href="assets/Furniture/Modern%20tiles_Free/Interiors_free/32x32/Interiors_free_32x32.png">
+-->
+  <link rel="icon" href="assets/favicon.png">
+
+  <!-- modular CSS -->
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/menu.css">
+  <link rel="stylesheet" href="styles/credits.css">
+  <link rel="stylesheet" href="styles/game.css">
+</head>
+<body>
+  <div id="app">
+    <!-- TITLE / MENU -->
+    <section id="screen-menu" class="screen active">
+      <div class="panel">
+        <h1>Escape Room</h1>
+        <button class="btn" id="btn-start">Start Game</button>
+        <button class="btn ghost" id="btn-credits">Credits</button>
+      </div>
+    </section>
+
+    <!-- CREDITS -->
+    <section id="screen-credits" class="screen">
+      <div class="panel">
+        <h2>Credits</h2>
+        <ul class="credits">
+          <li>Graphics created by <strong>Penzilla Design</strong> (penzilla.itch.io)</li>
+          <li>Assets from <strong>LimeZu – Modern Interiors</strong> (limezu.itch.io)</li>
+        </ul>
+        <button class="btn" id="btn-back-menu">Back</button>
+      </div>
+    </section>
+
+    <!-- GAME -->
+    <section id="screen-game" class="screen">
+      <div id="hud">
+        <button class="btn sm" id="btn-pause">Pause</button>
+        <div id="room-name">Room 1</div>
+      </div>
+
+      <!-- 3-layer container; layers.js will inject #layer-room/#layer-int-1/#layer-int-2 inside -->
+      <div id="room" class="grid"></div>
+
+      <!-- Pause overlay -->
+      <div id="pause-overlay" class="overlay hidden">
+        <div class="panel">
+          <h2>Paused</h2>
+          <button class="btn" id="btn-resume">Resume</button>
+          <button class="btn ghost" id="btn-exit">Exit to Menu</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- entrypoint is now a module so it can import router/state/rooms -->
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
